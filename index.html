@@ -201,9 +201,9 @@
 
   <!-- SEO Meta Tags -->
   <meta name="description"
-    content="Experience thrilling white water rafting, waterfall abseiling, rainforest canyoning, and riverside camping in Kitulgala with Green River Adventure Sri Lanka. Certified river guides, modern gear & instant booking.">
+    content="Experience thrilling white water rafting, rainforest canyoning, zip lining, and riverside adventures in Kitulgala with Green River Adventure Sri Lanka. Certified river guides, modern gear & instant booking.">
   <meta name="keywords"
-    content="Kitulgala rafting, white water rafting Sri Lanka, green river adventure, Kelani river rapids, waterfall abseiling kitulgala, camping kitulgala, adventure tours sri lanka">
+    content="Kitulgala rafting, white water rafting Sri Lanka, green river adventure, Kelani river rapids, canyoning kitulgala, zip line kitulgala, adventure tours sri lanka">
   <meta name="author" content="SRI LANKA RAFTING Green River Adventure - Kitulgala">
 
   <!-- Open Graph Meta -->
@@ -1884,7 +1884,61 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 25%;
       transition: transform 0.5s ease;
+    }
+
+    .motion-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.12) 0%, transparent 45%, rgba(15, 23, 42, 0.55) 100%);
+      pointer-events: none;
+    }
+
+    .motion-eye-btn {
+      position: absolute;
+      bottom: 0.85rem;
+      right: 0.85rem;
+      z-index: 4;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .motion-eye-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    .motion-highlight-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .motion-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-subtle);
+      border: 1px solid rgba(5, 150, 105, 0.18);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-full);
     }
 
     .motion-card:hover .motion-img-inner img {
@@ -2048,15 +2102,22 @@
       gap: 1.5rem;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 640px) and (max-width: 899px) {
       .products-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+
+      .products-grid .product-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        max-width: 420px;
+        width: 100%;
+        justify-self: center;
+      }
     }
 
-    @media (min-width: 1024px) {
+    @media (min-width: 900px) {
       .products-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
       }
     }
 
@@ -4167,14 +4228,24 @@
         <div class="motion-card motion-card-center reveal-up" id="motionCardCenter">
           <div class="motion-img-inner" onclick="openCardLightbox(this)" style="cursor: pointer;"
             title="Click to view full preview">
-            <img src="assets/images/waterfall-abseiling.jpg" alt="Waterfall Descent">
-            <div class="motion-badge center-badge"><i class="fa-solid fa-award"></i> Popular Activity</div>
+            <img src="assets/images/image 16.jpg" alt="Group & Friends Kelani River Rafting Kitulgala">
+            <div class="motion-img-overlay"></div>
+            <div class="motion-badge center-badge"><i class="fa-solid fa-star"></i> Group Adventure</div>
+            <button type="button" class="motion-eye-btn" onclick="event.stopPropagation(); openCardLightbox(this)"
+              title="View Full Image" aria-label="View Full Image">
+              <i class="fa-solid fa-eye"></i>
+            </button>
           </div>
           <div class="motion-caption">
-            <h4>Rainforest Waterfall Abseiling</h4>
-            <p>Rappel down a jungle waterfall with full safety harnesses and expert rescue crews.</p>
+            <h4>Group & Guided River Rafting</h4>
+            <p>Paddle across scenic Kelani River rapids with your friends and family, led safely by certified local river guides.</p>
+            <div class="motion-highlight-pills">
+              <span class="motion-pill"><i class="fa-solid fa-shield-halved"></i> CE Safety Gear</span>
+              <span class="motion-pill"><i class="fa-solid fa-users"></i> Friends & Families</span>
+              <span class="motion-pill"><i class="fa-solid fa-location-dot"></i> Kelani River</span>
+            </div>
             <div class="motion-actions">
-              <a href="https://wa.me/94766186034?text=Hi%20Green%20River%20Adventure!%20Tell%20me%20more%20about%20the%20Waterfall%20Abseiling%20Combo."
+              <a href="https://wa.me/94766186034?text=Hi%20Green%20River%20Adventure!%20Tell%20me%20more%20about%20the%20Group%20River%20Rafting%20Package."
                 target="_blank" class="btn btn-whatsapp btn-sm">
                 <i class="fa-brands fa-whatsapp"></i> Inquire Package
               </a>
@@ -4226,7 +4297,7 @@
       </div>
 
       <!-- ====================================================================
-           4 Adventure Package Cards (Pure Manual HTML with Full Image Lightbox)
+           3 Adventure Package Cards (Pure Manual HTML with Full Image Lightbox)
            ==================================================================== -->
       <div class="products-grid" id="productsGrid">
 
@@ -4260,8 +4331,8 @@
 
             <div class="p-pricing">
               <div class="p-price-row">
-                <span class="p-current-price">15 USD</span>
-                <span class="p-old-price">20 USD</span>
+                <span class="p-current-price">20 USD</span>
+                <span class="p-old-price">25 USD</span>
               </div>
             </div>
 
@@ -4358,63 +4429,14 @@
 
             <div class="p-pricing">
               <div class="p-price-row">
-                <span class="p-current-price">15 USD</span>
-                <span class="p-old-price">20 USD</span>
+                <span class="p-current-price">20 USD</span>
+                <span class="p-old-price">25 USD</span>
               </div>
             </div>
 
             <!-- Dual Action Buttons: WhatsApp & Direct Call -->
             <div class="p-action-buttons">
               <a href="https://wa.me/94766186034?text=Hi%20Green%20River%20Adventure!%20I%20want%20to%20book%20the%20Kitulgala%20Zip%20Line%20Package."
-                target="_blank" class="btn btn-whatsapp">
-                <i class="fa-brands fa-whatsapp"></i> WhatsApp
-              </a>
-              <a href="tel:+94766186034" class="btn btn-call">
-                <i class="fa-solid fa-phone"></i> Call
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- PACKAGE CARD 4: Waterfall Abseiling -->
-        <div class="product-card is-visible">
-          <div class="product-thumb-wrap" onclick="openCardLightbox(this)" style="cursor: pointer;">
-            <img src="assets/images/image 2.jpeg"
-              alt="Waterfall Abseiling & Rock Trekking - 105ft Mountain Cliff Descent" loading="eager"
-              onerror="this.src='assets/images/image 2.jpeg'">
-            <div class="product-badges">
-              <span class="p-badge">Best Seller</span>
-            </div>
-            <button type="button" class="p-img-preview-btn" onclick="event.stopPropagation(); openCardLightbox(this)"
-              title="View Full Image" aria-label="View Full Image">
-              <i class="fa-solid fa-eye"></i>
-            </button>
-          </div>
-
-          <div class="product-details">
-            <div class="p-cat-row">
-              <span class="p-category">Waterfall Abseiling</span>
-              <span class="p-rating"><i class="fa-solid fa-star"></i> 4.9 (165)</span>
-            </div>
-
-            <h3 class="p-title" title="Waterfall Abseiling & Rock Trekking - 105ft Mountain Cliff Descent">Waterfall
-              Abseiling & Rock Trekking - 105ft Mountain Cliff Descent</h3>
-
-            <div class="p-specs">
-              <i class="fa-solid fa-clock-rotate-left"></i>
-              <span>3 Hours</span>
-            </div>
-
-            <div class="p-pricing">
-              <div class="p-price-row">
-                <span class="p-current-price">45 USD</span>
-                <span class="p-old-price">60 USD</span>
-              </div>
-            </div>
-
-            <!-- Dual Action Buttons: WhatsApp & Direct Call -->
-            <div class="p-action-buttons">
-              <a href="https://wa.me/94766186034?text=Hi%20Green%20River%20Adventure!%20I%20want%20to%20book%20the%20Kitulgala%20Waterfall%20Abseiling%20Package."
                 target="_blank" class="btn btn-whatsapp">
                 <i class="fa-brands fa-whatsapp"></i> WhatsApp
               </a>
@@ -4589,7 +4611,7 @@
     // 0. Cache & Version Control Engine
     // Saves version cookies and updates browser cache when site updates
     // =============================================================
-    const APP_BUILD_VERSION = "2.5.0";
+    const APP_BUILD_VERSION = "2.6.0";
 
     (function initVersionAndCookies() {
       try {
@@ -5018,7 +5040,7 @@
 
         var caption = customCaption;
         if (!caption) {
-          var container = element.closest('.product-card, .photo-thumb-pill, .gallery-item, .motion-card') || element;
+          var container = element.closest('.product-card, .photo-thumb-pill, .gallery-item, .motion-card, .coverflow-card, .showcase-card') || element;
           var titleEl = container.querySelector('.p-title, .gallery-caption h4, .motion-caption h4, .cf-title, .showcase-brand strong, .photo-thumb-tag');
           caption = (titleEl ? titleEl.textContent.trim() : '') || img.getAttribute('alt') || 'Kitulgala Adventure Preview';
         }
